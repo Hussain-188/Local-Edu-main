@@ -1,0 +1,35 @@
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/test
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${EMAIL_USERNAME:reksit2005@gmail.com}
+    password: ${EMAIL_PASSWORD:vvog gosd mpgj ivmk}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+server:
+  port: 8081
+  servlet:
+    context-path: /api
+
+app:
+  jwt:
+    secret: myVeryLongAndSecureJWTSecretKeyThatIsAtLeast256BitsLongForHMACSHA256Algorithm
+    expiration: 604800000  # 7 days instead of 1 day
+  ai:
+    gemini:
+      api-key: AIzaSyCpnsvUh2j29Vi9l-s-289SZnP1WUn0H0A
+      url: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent
+  resume:
+    upload-dir: uploads/resumes
+
+logging:
+  level:
+    com.stjoseph: DEBUG
